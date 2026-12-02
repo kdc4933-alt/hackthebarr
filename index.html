@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>HACK THE BAR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="rain"></canvas>
+<main id="app">
+
+  <!-- MAIN -->
+  <section class="screen active" id="screen-main">
+    <h1 class="glitch" data-text="HACK THE BAR">HACK THE BAR</h1>
+    <p class="sub">THE SECRET SERVER ESCAPE PROJECT</p>
+    <p class="denied">SYSTEM ACCESS DENIED.</p>
+    <p class="typing" id="intro"></p>
+    <div class="btns">
+      <button class="btn primary" id="btn-start">START MISSION</button>
+      <button class="btn" id="btn-rank">RANKING</button>
+      <button class="btn" id="btn-about">ABOUT GAME</button>
+    </div>
+  </section>
+
+  <!-- NICK -->
+  <section class="screen" id="screen-nick">
+    <h2>&gt; IDENTIFY YOURSELF</h2>
+    <p class="muted">해커 닉네임을 입력하세요. (최대 12글자)</p>
+    <input id="nick" maxlength="12" autocomplete="off" placeholder="NICKNAME" enterkeyhint="go">
+    <p class="err" id="nick-err"></p>
+    <div class="btns">
+      <button class="btn primary" id="btn-nick-ok">ENTER SYSTEM</button>
+      <button class="btn" data-go="main">BACK</button>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="screen" id="screen-about">
+    <h2>&gt; ABOUT GAME</h2>
+    <div class="panel">
+      <p>5개의 보안 구역을 5분 안에 돌파하세요.</p>
+      <p>· 구역 클리어 +100점 / 힌트 없이 클리어 +50점</p>
+      <p>· 남은 시간 보너스 최대 +250점</p>
+      <p>· 오답 −10점 / 힌트 −15점</p>
+      <p>· 구역별 목표 시간 초과 시 −30점 (구역당 1회, 계속 진행 가능)</p>
+      <p>· 최대 1,000점</p>
+      <p class="muted">※ 실제 해킹이 아닌 독립된 퍼즐 게임입니다.</p>
+    </div>
+    <div class="btns"><button class="btn" data-go="main">BACK</button></div>
+  </section>
+
+  <!-- BOOT -->
+  <section class="screen" id="screen-boot">
+    <pre id="boot-log" class="cursor"></pre>
+    <div class="btns"><button class="btn small" id="btn-skip">SKIP</button></div>
+  </section>
+
+  <!-- GAME -->
+  <section class="screen" id="screen-game">
+    <div class="hud">
+      <div><small>TIME</small><b id="hud-time">05:00</b></div>
+      <div><small>SCORE</small><b id="hud-score">0</b></div>
+      <div><small>MISS</small><b id="hud-wrong">0</b></div>
+    </div>
+    <div class="bar"><i id="bar-fill"></i></div>
+    <div class="stime"><small id="st-label">STAGE TIME</small><b id="st-time">00:40</b></div>
+    <p class="muted" id="stage-no"></p>
+    <h2 id="stage-title"></h2>
+    <span class="tag" id="stage-diff"></span>
+    <div class="panel">
+      <p id="q-desc" class="muted"></p>
+      <pre id="q-body"></pre>
+    </div>
+    <div class="hints">
+      <button class="btn small" id="hint1">HINT 1 (−15)</button>
+      <button class="btn small" id="hint2">HINT 2 (−15)</button>
+    </div>
+    <div id="hint-box"></div>
+    <input id="answer" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ENTER PASSWORD" enterkeyhint="go">
+    <div class="btns">
+      <button class="btn primary" id="btn-submit">SUBMIT</button>
+      <button class="btn danger small" id="btn-quit">ABORT MISSION</button>
+    </div>
+  </section>
+
+  <!-- WIN -->
+  <section class="screen" id="screen-win">
+    <h1 class="glitch" data-text="HACKING COMPLETE">HACKING COMPLETE</h1>
+    <div class="panel result" id="win-info"></div>
+    <p class="muted" id="save-msg"></p>
+    <div class="btns">
+      <button class="btn primary" id="btn-cert">CERTIFICATE</button>
+      <button class="btn" id="btn-win-rank">RANKING</button>
+      <button class="btn" id="btn-win-again">PLAY AGAIN</button>
+    </div>
+  </section>
+
+  <!-- CERT -->
+  <section class="screen" id="screen-cert">
+    <div id="cert">
+      <div class="cert-in">
+        <div class="cert-logo">HACK THE BAR</div>
+        <div class="cert-title">OFFICIAL HACKER CERTIFICATE</div>
+        <div class="cert-line"></div>
+        <div class="cert-name" id="c-name"></div>
+        <div class="cert-grade" id="c-grade"></div>
+        <div class="cert-row"><span>SCORE</span><b id="c-score"></b></div>
+        <div class="cert-row"><span>ESCAPE TIME</span><b id="c-time"></b></div>
+        <div class="cert-row"><span>DATE</span><b id="c-date"></b></div>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="btn primary" id="btn-dl">DOWNLOAD PNG</button>
+      <button class="btn" data-go="win">BACK</button>
+    </div>
+  </section>
+
+  <!-- FAIL -->
+  <section class="screen" id="screen-fail">
+    <h1 class="glitch red" data-text="TIME OVER">TIME OVER</h1>
+    <p class="denied">SERVER LOCKDOWN. MISSION FAILED.</p>
+    <div class="panel" id="fail-info"></div>
+    <div class="btns">
+      <button class="btn primary" id="btn-fail-again">TRY AGAIN</button>
+      <button class="btn" data-go="main">MAIN</button>
+    </div>
+  </section>
+
+  <!-- RANK -->
+  <section class="screen" id="screen-rank">
+    <h2>&gt; TOP 10 RANKING</h2>
+    <p class="muted" id="rank-src"></p>
+    <div class="panel rank" id="rank-list"></div>
+    <div class="btns"><button class="btn small" id="btn-admin">ADMIN (기록 삭제)</button><button class="btn danger small" id="btn-clear" style="display:none">CLEAR ALL</button><button class="btn" data-go="main">BACK</button></div>
+  </section>
+</main>
+
+<div id="modal"><div class="mbox"><p id="m-msg"></p><input id="m-in" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"><div class="btns"><button class="btn primary" id="m-ok">OK</button><button class="btn" id="m-cancel">CANCEL</button></div></div></div>
+<div id="fx"></div>
+
+<script src="html2canvas.min.js"></script>
+<script>window.html2canvas||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/script>')</script>
+<script>window.html2canvas||document.write('<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"><\/script>')</script>
+<script src="script.js"></script>
+</body>
+</html>
