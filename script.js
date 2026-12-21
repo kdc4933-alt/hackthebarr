@@ -5,7 +5,7 @@ const SUPABASE_URL = "";      // 예: https://abcdxyz.supabase.co
 const SUPABASE_ANON_KEY = ""; // 예: eyJhbGciOi...
 const USE_SB = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
 
-const ADMIN_PIN = "0000"; // 랭킹 삭제용 관리자 PIN (꼭 바꾸세요!)
+const ADMIN_PIN = "7391"; // 랭킹 삭제용 관리자 PIN (꼭 바꾸세요!)
 const TOTAL_SEC = 300, KEY = "htb_state_v1", RANK_KEY = "htb_rank_v1";
 const STAGES = [
  {t:"THE FIRST KEY", d:"EASY", desc:"규칙을 찾아 빈칸을 채우세요.", body:"2 - 4 - 6 - 8 - ?", h:["숫자 사이의 간격을 확인하라.","매번 같은 숫자만큼 증가한다."], a:"10"},
